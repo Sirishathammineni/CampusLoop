@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusLoop Login</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#050816,#102c85,#2563eb);
+  overflow:hidden;
+  position:relative;
+  color:white;
+}
+
+/* animated glow blobs */
+.blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.28;
+  animation:float 10s infinite alternate ease-in-out;
+}
+
+.b1{
+  width:380px;
+  height:380px;
+  background:#60a5fa;
+  top:-100px;
+  left:-100px;
+}
+
+.b2{
+  width:320px;
+  height:320px;
+  background:#7c3aed;
+  right:-60px;
+  bottom:-60px;
+  animation-delay:2s;
+}
+
+.b3{
+  width:240px;
+  height:240px;
+  background:#38bdf8;
+  top:35%;
+  left:55%;
+  animation-delay:1s;
+}
+
+@keyframes float{
+  from{
+    transform:translate(0,0);
+  }
+  to{
+    transform:translate(45px,55px);
+  }
+}
+
+.card{
+  position:relative;
+  z-index:2;
+  width:450px;
+  padding:38px;
+  border-radius:28px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 30px 70px rgba(0,0,0,.35);
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.logo{
+  text-align:center;
+  font-size:38px;
+  font-weight:800;
+  margin-bottom:8px;
+  text-shadow:0 0 25px rgba(255,255,255,.35);
+}
+
+.tagline{
+  text-align:center;
+  color:#dbeafe;
+  margin-bottom:28px;
+  font-size:14px;
+}
+
+.switch{
+  display:flex;
+  margin-bottom:24px;
+  padding:6px;
+  border-radius:18px;
+  background:rgba(255,255,255,.12);
+}
+
+.switch button{
+  flex:1;
+  border:none;
+  padding:13px;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:15px;
+  background:transparent;
+  color:white;
+  transition:.3s;
+}
+
+.active{
+  background:linear-gradient(90deg,#2563eb,#7c3aed) !important;
+  box-shadow:0 10px 25px rgba(37,99,235,.35);
+}
+
+input,select{
+  width:100%;
+  padding:14px 16px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.12);
+  color:white;
+  outline:none;
+  margin-bottom:13px;
+  font-size:15px;
+  transition:.3s;
+}
+
+input::placeholder{
+  color:#dbeafe;
+}
+
+select{
+  color:white;
+}
+
+select option{
+  color:black;
+}
+
+input:focus,
+select:focus{
+  border-color:#93c5fd;
+  box-shadow:0 0 18px rgba(147,197,253,.35);
+  transform:scale(1.01);
+}
+
+.main-btn{
+  width:100%;
+  border:none;
+  padding:14px;
+  border-radius:16px;
+  cursor:pointer;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#2563eb,#7c3aed);
+  box-shadow:0 15px 35px rgba(37,99,235,.35);
+  transition:.3s;
+}
+
+.main-btn:hover{
+  transform:translateY(-2px) scale(1.02);
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<div class="card">
+
+  <div class="logo">CampusLoop</div>
+  <div class="tagline">Your College • Your Network</div>
+
+  <div class="switch">
+    <button id="loginTab"
+      class="active"
+      onclick="showLogin()">Login</button>
+
+    <button id="signupTab"
+      onclick="showSignup()">Sign Up</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginBox">
+    <input id="loginEmail"
+      type="email"
+      placeholder="College Email">
+
+    <input id="loginPassword"
+      type="password"
+      placeholder="Password">
+
+    <button class="main-btn"
+      onclick="login()">Login</button>
+  </div>
+
+  <!-- SIGNUP -->
+  <div id="signupBox" style="display:none;">
+    <input id="name" placeholder="Full Name">
+    <input id="usn" placeholder="USN">
+
+    <select id="branch">
+      <option value="">Select Branch</option>
+      <option>CSE</option>
+      <option>ECE</option>
+      <option>EEE</option>
+      <option>Mechanical</option>
+      <option>Civil</option>
+      <option>AIML</option>
+      <option>Data Science</option>
+    </select>
+
+    <select id="year">
+      <option value="">Select Year</option>
+      <option>1st Year</option>
+      <option>2nd Year</option>
+      <option>3rd Year</option>
+      <option>4th Year</option>
+    </select>
+
+    <input id="email"
+      type="email"
+      placeholder="College Email">
+
+    <input id="password"
+      type="password"
+      placeholder="Password">
+
+    <button class="main-btn"
+      onclick="signup()">Create Account</button>
+  </div>
+
+</div>
+<script type="module">
+import { auth, db } from "./firebase.js";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+import {
+  doc,
+  setDoc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+window.showLogin = function(){
+  document.getElementById("loginBox").style.display="block";
+  document.getElementById("signupBox").style.display="none";
+
+  document.getElementById("loginTab").classList.add("active");
+  document.getElementById("signupTab").classList.remove("active");
+};
+
+window.showSignup = function(){
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("signupBox").style.display="block";
+
+  document.getElementById("signupTab").classList.add("active");
+  document.getElementById("loginTab").classList.remove("active");
+};
+
+window.signup = async function(){
+
+  let name=document.getElementById("name").value.trim();
+  let usn=document.getElementById("usn").value.trim();
+  let branch=document.getElementById("branch").value;
+  let year=document.getElementById("year").value;
+  let email=document.getElementById("email").value.trim();
+  let password=document.getElementById("password").value.trim();
+
+  if(!name || !usn || !branch || !year || !email || !password){
+    alert("Fill all details");
+    return;
+  }
+
+  try{
+    let userCred =
+    await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    let uid=userCred.user.uid;
+
+    await setDoc(doc(db,"students",uid),{
+      name,
+      usn,
+      branch,
+      year,
+      email
+    });
+
+    localStorage.setItem("studentName",name);
+    localStorage.setItem("studentUSN",usn);
+    localStorage.setItem("studentBranch",branch);
+    localStorage.setItem("studentYear",year);
+    localStorage.setItem("studentEmail",email);
+    localStorage.setItem("studentUID",uid);
+
+    alert("Account created successfully!");
+
+    window.location.href="feed.html";
+
+  }catch(err){
+    alert(err.message);
+  }
+};
+
+window.login = async function(){
+
+  let email=
+  document.getElementById("loginEmail").value.trim();
+
+  let password=
+  document.getElementById("loginPassword").value.trim();
+
+  try{
+    let userCred =
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    let uid=userCred.user.uid;
+
+    let snap =
+    await getDoc(doc(db,"students",uid));
+
+    let user=snap.data();
+
+    localStorage.setItem("studentName",user.name);
+    localStorage.setItem("studentUSN",user.usn);
+    localStorage.setItem("studentBranch",user.branch);
+    localStorage.setItem("studentYear",user.year);
+    localStorage.setItem("studentEmail",user.email);
+    localStorage.setItem("studentUID",uid);
+
+    window.location.href="feed.html";
+
+  }catch(err){
+    alert("Invalid credentials");
+  }
+};
+</script>
+
+</body>
+</html>

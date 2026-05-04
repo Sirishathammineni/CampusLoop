@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusLoop Chat</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#050816,#102c85,#2563eb);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+/* animated background */
+.blob{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.24;
+  z-index:0;
+  animation:float 10s infinite alternate ease-in-out;
+}
+
+.b1{
+  width:360px;
+  height:360px;
+  background:#60a5fa;
+  top:-90px;
+  left:-90px;
+}
+
+.b2{
+  width:320px;
+  height:320px;
+  background:#7c3aed;
+  right:-60px;
+  bottom:-60px;
+  animation-delay:2s;
+}
+
+.b3{
+  width:240px;
+  height:240px;
+  background:#38bdf8;
+  top:35%;
+  left:55%;
+  animation-delay:1s;
+}
+
+@keyframes float{
+  from{
+    transform:translate(0,0);
+  }
+  to{
+    transform:translate(45px,55px);
+  }
+}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.18);
+}
+
+.logo{
+  font-size:30px;
+  font-weight:800;
+  text-shadow:0 0 25px rgba(255,255,255,.25);
+}
+
+.nav-links{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+  padding:8px 14px;
+  border-radius:20px;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  background:rgba(255,255,255,.16);
+  transform:translateY(-2px);
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  width:92%;
+  max-width:1300px;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:28px;
+  height:78vh;
+}
+
+.box{
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:28px;
+  padding:24px;
+  box-shadow:0 25px 50px rgba(0,0,0,.22);
+  overflow:auto;
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.title{
+  font-size:24px;
+  margin-bottom:20px;
+}
+
+.student{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:14px;
+  border-radius:18px;
+  cursor:pointer;
+  margin-bottom:12px;
+  background:rgba(255,255,255,.08);
+  transition:.3s;
+}
+
+.student:hover{
+  transform:translateX(6px);
+  background:rgba(255,255,255,.16);
+}
+
+.avatar{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  font-size:20px;
+  background:linear-gradient(135deg,#3b82f6,#7c3aed);
+  box-shadow:0 10px 22px rgba(59,130,246,.35);
+}
+
+.name{
+  font-weight:bold;
+  font-size:16px;
+}
+
+.info{
+  font-size:13px;
+  color:#dbeafe;
+  margin-top:4px;
+}
+
+.chat-header{
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:20px;
+  padding-bottom:15px;
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+#messages{
+  height:420px;
+  overflow:auto;
+  margin-bottom:16px;
+  padding-right:5px;
+}
+
+.msg{
+  padding:14px 18px;
+  margin-bottom:12px;
+  border-radius:22px;
+  width:fit-content;
+  max-width:72%;
+  line-height:1.6;
+  animation:fadeUp .3s ease;
+}
+
+.mine{
+  margin-left:auto;
+  color:white;
+  background:linear-gradient(90deg,#2563eb,#7c3aed);
+  box-shadow:0 10px 25px rgba(37,99,235,.35);
+}
+
+.other{
+  background:rgba(255,255,255,.14);
+  color:white;
+}
+
+.send-box{
+  display:flex;
+  gap:12px;
+}
+
+input{
+  flex:1;
+  padding:15px;
+  border:none;
+  outline:none;
+  border-radius:16px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.15);
+  color:white;
+}
+
+input::placeholder{
+  color:#dbeafe;
+}
+
+input:focus{
+  border-color:#93c5fd;
+  box-shadow:0 0 18px rgba(147,197,253,.3);
+}
+
+button{
+  border:none;
+  padding:14px 24px;
+  border-radius:16px;
+  cursor:pointer;
+  font-weight:bold;
+  color:white;
+  background:linear-gradient(90deg,#2563eb,#7c3aed);
+  box-shadow:0 12px 28px rgba(37,99,235,.35);
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px) scale(1.03);
+}
+
+.empty{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100%;
+  color:#dbeafe;
+  font-size:22px;
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<nav>
+  <div class="logo">CampusLoop</div>
+
+  <div class="nav-links">
+    <a href="feed.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="chat.html">Chat</a>
+    <a href="anonymous.html">Anonymous</a>
+    <a href="profile.html">Profile</a>
+    <a href="notifications.html">Notifications</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="box">
+    <h2 class="title">Students 💬</h2>
+    <div id="studentList"></div>
+  </div>
+
+  <div class="box" id="chatBox">
+    <div class="empty">
+      Select a student to start chatting ✨
+    </div>
+  </div>
+
+</div>
+<script type="module">
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+let currentUser =
+localStorage.getItem("studentName") || "Student";
+
+let selectedStudent = "";
+
+async function loadStudents(){
+
+  let snap =
+  await getDocs(collection(db,"students"));
+
+  let html="";
+
+  snap.forEach(docu=>{
+
+    let student = docu.data();
+
+    if(student.name===currentUser) return;
+
+    html += `
+      <div class="student"
+        onclick="openChat('${student.name}')">
+
+        <div class="avatar">
+          ${student.name.charAt(0).toUpperCase()}
+        </div>
+
+        <div>
+          <div class="name">${student.name}</div>
+          <div class="info">
+            ${student.branch} • ${student.year}
+          </div>
+        </div>
+
+      </div>
+    `;
+  });
+
+  if(html===""){
+    html =
+    `<p style="color:#dbeafe;">
+      No other students signed up yet.
+    </p>`;
+  }
+
+  document.getElementById("studentList").innerHTML =
+  html;
+}
+
+window.openChat = function(name){
+
+  selectedStudent = name;
+
+  document.getElementById("chatBox").innerHTML =
+  `
+    <div class="chat-header">${name}</div>
+
+    <div id="messages"></div>
+
+    <div class="send-box">
+      <input id="msgInput"
+        placeholder="Type message...">
+
+      <button onclick="sendMessage()">
+        Send
+      </button>
+    </div>
+  `;
+
+  loadMessages();
+};
+
+window.sendMessage = async function(){
+
+  let text =
+  document.getElementById("msgInput").value.trim();
+
+  if(!text) return;
+
+  let room =
+  [currentUser,selectedStudent].sort().join("_");
+
+  await addDoc(collection(db,"chats"),{
+    room:room,
+    sender:currentUser,
+    text:text,
+    createdAt:Date.now()
+  });
+
+  document.getElementById("msgInput").value="";
+
+  loadMessages();
+};
+
+async function loadMessages(){
+
+  let room =
+  [currentUser,selectedStudent].sort().join("_");
+
+  let snap =
+  await getDocs(
+    query(
+      collection(db,"chats"),
+      orderBy("createdAt","asc")
+    )
+  );
+
+  let html="";
+
+  snap.forEach(docu=>{
+
+    let msg = docu.data();
+
+    if(msg.room!==room) return;
+
+    let cls =
+    msg.sender===currentUser
+    ? "mine"
+    : "other";
+
+    html += `
+      <div class="msg ${cls}">
+        ${msg.text}
+      </div>
+    `;
+  });
+
+  document.getElementById("messages").innerHTML =
+  html;
+
+  let box =
+  document.getElementById("messages");
+
+  box.scrollTop = box.scrollHeight;
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusLoop</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#081028,#12348f,#2563eb);
+    color:white;
+    position:relative;
+}
+
+/* animated circles */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+    animation:move 8s infinite alternate ease-in-out;
+}
+
+.c1{
+    width:350px;
+    height:350px;
+    background:#60a5fa;
+    top:-80px;
+    left:-80px;
+}
+
+.c2{
+    width:300px;
+    height:300px;
+    background:#7c3aed;
+    bottom:-50px;
+    right:-50px;
+    animation-delay:2s;
+}
+
+.c3{
+    width:220px;
+    height:220px;
+    background:#38bdf8;
+    top:35%;
+    left:65%;
+    animation-delay:1s;
+}
+
+@keyframes move{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(40px,50px);
+    }
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 7%;
+    position:relative;
+    z-index:2;
+}
+
+.logo{
+    font-size:34px;
+    font-weight:800;
+}
+
+.nav-btn{
+    border:none;
+    padding:13px 26px;
+    border-radius:40px;
+    cursor:pointer;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+    box-shadow:0 10px 30px rgba(59,130,246,.45);
+    transition:.35s;
+}
+
+.nav-btn:hover{
+    transform:scale(1.05);
+}
+
+.hero{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    width:90%;
+    margin:auto;
+    margin-top:30px;
+}
+
+.hero h1{
+    font-size:68px;
+    line-height:1.1;
+    margin-bottom:20px;
+    animation:fade 1s ease;
+}
+
+.hero span{
+    background:linear-gradient(90deg,#fff,#93c5fd,#c4b5fd);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    max-width:900px;
+    margin:auto;
+    font-size:20px;
+    line-height:1.8;
+    color:#dbeafe;
+    margin-bottom:30px;
+    animation:fade 1.3s ease;
+}
+
+.cta{
+    border:none;
+    padding:18px 34px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    box-shadow:0 15px 35px rgba(37,99,235,.45);
+    transition:.35s;
+    animation:fade 1.5s ease;
+}
+
+.cta:hover{
+    transform:translateY(-4px) scale(1.05);
+}
+
+.features{
+    width:88%;
+    margin:45px auto 0;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    position:relative;
+    z-index:2;
+}
+
+.card{
+    padding:28px;
+    border-radius:24px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.18);
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+    transition:.35s;
+    animation:fade 1.6s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.icon{
+    font-size:42px;
+    margin-bottom:14px;
+}
+
+.card h3{
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.card p{
+    color:#dbeafe;
+    line-height:1.6;
+    font-size:15px;
+}
+
+footer{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    text-align:center;
+    color:#cbd5e1;
+    z-index:2;
+    font-size:14px;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+@media(max-width:768px){
+
+    body{
+        overflow:auto;
+    }
+
+    nav{
+        padding:18px 20px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    .nav-btn{
+        padding:10px 18px;
+        font-size:13px;
+    }
+
+    .hero{
+        margin-top:20px;
+        width:92%;
+    }
+
+    .hero h1{
+        font-size:28px;
+        line-height:1.2;
+        margin-bottom:15px;
+    }
+
+    .hero p{
+        font-size:15px;
+        line-height:1.7;
+        margin-bottom:22px;
+    }
+
+    .cta{
+        width:100%;
+        padding:14px;
+        font-size:16px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+        margin-top:30px;
+        gap:18px;
+        width:92%;
+        margin-bottom:50px;
+    }
+
+    .card{
+        padding:22px;
+    }
+
+    footer{
+        position:static;
+        padding:20px;
+    }
+
+    .circle{
+        opacity:.18;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+
+<nav>
+    <div class="logo">CampusLoop</div>
+
+    <button class="nav-btn"
+        onclick="window.location.href='login.html'">
+        Login / Signup
+    </button>
+</nav>
+
+<section class="hero">
+    <h1>
+        Your College.<br>
+        <span>Your Network.</span>
+    </h1>
+
+    <p>
+        Connect with classmates, share notes, discover events,
+        join communities, build skills, and grow together —
+        all inside one smart student platform.
+    </p>
+
+    <button class="cta"
+        onclick="window.location.href='login.html'">
+        Join CampusLoop →
+    </button>
+</section>
+
+<section class="features">
+
+    <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Communities</h3>
+        <p>Branch groups, clubs & student circles.</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📚</div>
+        <h3>Notes</h3>
+        <p>Upload PDFs and academic resources.</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">💬</div>
+        <h3>Private Chat</h3>
+        <p>Instant messaging for students.</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Opportunities</h3>
+        <p>Hackathons, internships and workshops.</p>
+    </div>
+
+</section>
+
+<footer>
+    
+</footer>
+
+</body>
+</html>

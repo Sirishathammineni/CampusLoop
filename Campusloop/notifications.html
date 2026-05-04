@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusLoop Notifications</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#050816,#102c85,#2563eb);
+  color:white;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* glow background */
+.blob{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.24;
+  z-index:0;
+  animation:float 10s infinite alternate ease-in-out;
+}
+
+.b1{
+  width:360px;
+  height:360px;
+  background:#60a5fa;
+  top:-90px;
+  left:-90px;
+}
+
+.b2{
+  width:320px;
+  height:320px;
+  background:#7c3aed;
+  right:-60px;
+  bottom:-60px;
+  animation-delay:2s;
+}
+
+.b3{
+  width:240px;
+  height:240px;
+  background:#38bdf8;
+  top:35%;
+  left:55%;
+  animation-delay:1s;
+}
+
+@keyframes float{
+  from{ transform:translate(0,0); }
+  to{ transform:translate(45px,55px); }
+}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.18);
+}
+
+.logo{
+  font-size:30px;
+  font-weight:800;
+  text-shadow:0 0 25px rgba(255,255,255,.25);
+}
+
+.nav-links{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+  padding:8px 14px;
+  border-radius:20px;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  background:rgba(255,255,255,.16);
+  transform:translateY(-2px);
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  width:92%;
+  max-width:950px;
+  margin:30px auto;
+}
+
+.box{
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:28px;
+  padding:28px;
+  box-shadow:0 25px 50px rgba(0,0,0,.22);
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+h1{
+  margin-bottom:22px;
+  font-size:32px;
+}
+
+.card{
+  padding:20px;
+  margin-bottom:16px;
+  border-radius:20px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.14);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,.18);
+}
+
+.text{
+  font-size:17px;
+  margin-bottom:10px;
+  color:#eef6ff;
+}
+
+.time{
+  display:inline-block;
+  padding:7px 12px;
+  border-radius:20px;
+  background:rgba(255,255,255,.12);
+  color:#dbeafe;
+  font-size:12px;
+}
+
+button{
+  border:none;
+  padding:13px 22px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:bold;
+  color:white;
+  background:linear-gradient(90deg,#dc2626,#ef4444);
+  box-shadow:0 12px 28px rgba(220,38,38,.35);
+  transition:.3s;
+  margin-top:15px;
+}
+
+button:hover{
+  transform:translateY(-2px) scale(1.02);
+}
+
+.empty{
+  text-align:center;
+  padding:60px;
+  color:#dbeafe;
+  font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<nav>
+  <div class="logo">CampusLoop</div>
+
+  <div class="nav-links">
+    <a href="feed.html">Home</a>
+    <a href="anonymous.html">Anonymous</a>
+    <a href="notifications.html">Notifications</a>
+    <a href="profile.html">Profile</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Campus Activity 🔔</h1>
+
+    <div id="notifyArea"></div>
+
+    <button onclick="clearNotifications()">
+      Clear Notifications
+    </button>
+
+  </div>
+
+</div>
+<script type="module">
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  getDocs,
+  query,
+  orderBy,
+  deleteDoc
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+const notifyRef =
+collection(db,"notifications");
+
+async function loadNotifications(){
+
+  let area =
+  document.getElementById("notifyArea");
+
+  let snap =
+  await getDocs(
+    query(
+      notifyRef,
+      orderBy("createdAt","desc")
+    )
+  );
+
+  if(snap.empty){
+    area.innerHTML =
+    `<div class="empty">
+      No activity yet 🔔
+    </div>`;
+    return;
+  }
+
+  let html="";
+
+  snap.forEach(docu=>{
+
+    let item = docu.data();
+
+    html += `
+      <div class="card">
+
+        <div class="text">
+          ${item.text}
+        </div>
+
+        <div class="time">
+          ${item.time}
+        </div>
+
+      </div>
+    `;
+  });
+
+  area.innerHTML = html;
+}
+
+window.clearNotifications = async function(){
+
+  let snap =
+  await getDocs(notifyRef);
+
+  for(let d of snap.docs){
+    await deleteDoc(d.ref);
+  }
+
+  loadNotifications();
+};
+
+loadNotifications();
+</script>
+
+</body>
+</html>

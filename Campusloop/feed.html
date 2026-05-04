@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusLoop Feed</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#081028,#12348f,#2563eb);
+  color:white;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* animated background */
+.blob{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.25;
+  z-index:0;
+  animation:move 10s infinite alternate ease-in-out;
+}
+
+.b1{
+  width:350px;
+  height:350px;
+  background:#60a5fa;
+  top:-80px;
+  left:-80px;
+}
+
+.b2{
+  width:300px;
+  height:300px;
+  background:#7c3aed;
+  right:-60px;
+  bottom:-60px;
+  animation-delay:2s;
+}
+
+.b3{
+  width:250px;
+  height:250px;
+  background:#38bdf8;
+  top:40%;
+  left:55%;
+  animation-delay:1s;
+}
+
+@keyframes move{
+  from{
+    transform:translate(0,0);
+  }
+  to{
+    transform:translate(40px,60px);
+  }
+}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.18);
+}
+
+.logo{
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:.5px;
+  text-shadow:0 0 20px rgba(255,255,255,.25);
+}
+
+.nav-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+  padding:8px 14px;
+  border-radius:20px;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  background:rgba(255,255,255,.18);
+  transform:translateY(-2px);
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  width:92%;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:260px 1fr 280px;
+  gap:25px;
+}
+
+.box,
+.post{
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 20px 45px rgba(0,0,0,.18);
+}
+
+.box{
+  animation:fadeUp .8s ease;
+}
+
+.profile{
+  text-align:center;
+  position:sticky;
+  top:95px;
+  height:fit-content;
+}
+
+.avatar{
+  width:100px;
+  height:100px;
+  margin:auto;
+  margin-bottom:18px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:36px;
+  font-weight:bold;
+  color:white;
+  background:linear-gradient(135deg,#3b82f6,#7c3aed);
+  box-shadow:0 10px 30px rgba(59,130,246,.45);
+}
+
+.profile h2{
+  margin-bottom:8px;
+}
+
+.profile p{
+  color:#dbeafe;
+  margin-bottom:6px;
+}
+
+.heading{
+  font-size:24px;
+  margin-bottom:18px;
+}
+
+textarea,input{
+  width:100%;
+  padding:15px;
+  border:none;
+  outline:none;
+  border-radius:14px;
+  margin-bottom:12px;
+  font-size:15px;
+  background:rgba(255,255,255,.16);
+  color:white;
+  border:1px solid rgba(255,255,255,.15);
+}
+
+textarea::placeholder,
+input::placeholder{
+  color:#dbeafe;
+}
+
+textarea{
+  height:110px;
+  resize:none;
+}
+
+button{
+  border:none;
+  padding:13px 22px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:bold;
+  color:white;
+  background:linear-gradient(90deg,#2563eb,#7c3aed);
+  box-shadow:0 10px 25px rgba(37,99,235,.35);
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px) scale(1.02);
+}
+
+.post{
+  margin-top:22px;
+  animation:fadeUp .6s ease;
+}
+
+.post h4{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.post p{
+  line-height:1.7;
+  color:#eaf2ff;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:18px;
+}
+
+.actions span{
+  padding:10px 16px;
+  border-radius:30px;
+  cursor:pointer;
+  background:rgba(255,255,255,.14);
+  transition:.3s;
+}
+
+.actions span:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,.22);
+}
+
+.saved{
+  color:#86efac;
+}
+
+.delete{
+  color:#fecaca;
+}
+
+.comment{
+  margin-top:10px;
+  padding:12px;
+  border-radius:14px;
+  background:rgba(255,255,255,.12);
+  color:#f8fbff;
+}
+
+.community-link{
+  display:block;
+  text-decoration:none;
+  color:white;
+  padding:14px 16px;
+  margin-bottom:10px;
+  border-radius:16px;
+  background:rgba(255,255,255,.10);
+  transition:.3s;
+}
+
+.community-link:hover{
+  transform:translateX(6px);
+  background:rgba(255,255,255,.18);
+}
+
+.empty{
+  text-align:center;
+  padding:50px;
+  color:#dbeafe;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<nav>
+  <div class="logo">CampusLoop</div>
+
+  <div class="nav-links">
+    <a href="feed.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+    <a href="placements.html">Placements</a>
+    <a href="anonymous.html">Anonymous</a>
+    <a href="profile.html">Profile</a>
+    <a href="notifications.html">Notifications</a>
+    <a href="index.html" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="box profile">
+    <div class="avatar" id="avatar">S</div>
+    <h2 id="studentName">Student</h2>
+    <p id="studentInfo">Branch • Year</p>
+    <p id="studentUSN">USN</p>
+  </div>
+
+  <div>
+    <div class="box">
+      <h2 class="heading">What's happening on campus? ✨</h2>
+
+      <textarea id="postInput"
+        placeholder="Share something amazing..."></textarea>
+
+      <button onclick="addPost()">Post Now</button>
+    </div>
+
+    <div id="feedArea"></div>
+  </div>
+
+  <div class="box">
+    <h2 class="heading">Explore Campus 🚀</h2>
+
+    <a href="placements.html" class="community-link">🎯 Placement Prep</a>
+    <a href="events.html" class="community-link">🚀 Hackathons</a>
+    <a href="notes.html" class="community-link">📚 Notes Sharing</a>
+    <a href="hostel.html" class="community-link">🏠 Hostel Talks</a>
+  </div>
+
+</div>
+<script type="module">
+import { db, addNotification } from "./firebase.js";
+
+import {
+  collection,
+  addDoc,
+  getDocs,
+  deleteDoc,
+  doc,
+  query,
+  orderBy,
+  updateDoc,
+  increment
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+let name = localStorage.getItem("studentName") || "Student";
+let uid = localStorage.getItem("studentUID");
+
+let branch = localStorage.getItem("studentBranch") || "";
+let year = localStorage.getItem("studentYear") || "";
+let usn = localStorage.getItem("studentUSN") || "";
+
+document.getElementById("studentName").innerText = name;
+document.getElementById("studentInfo").innerText = branch + " • " + year;
+document.getElementById("studentUSN").innerText = usn;
+document.getElementById("avatar").innerText = name[0].toUpperCase();
+
+const postsRef = collection(db, "posts");
+
+window.addPost = async function(){
+
+  let text =
+  document.getElementById("postInput").value.trim();
+
+  if(!text){
+    alert("Write something");
+    return;
+  }
+
+  await addDoc(postsRef,{
+    user:name,
+    uid:uid,
+    content:text,
+    likes:0,
+    createdAt:Date.now()
+  });
+
+  document.getElementById("postInput").value="";
+  await addNotification(name + " shared a post ✨");
+  loadPosts();
+};
+
+window.likePost = async function(id){
+  let postRef = doc(db,"posts",id);
+
+  await updateDoc(postRef,{
+    likes:increment(1)
+  });
+
+  loadPosts();
+};
+
+window.deletePost = async function(id){
+  await deleteDoc(doc(db,"posts",id));
+  loadPosts();
+};
+
+async function loadPosts(){
+
+  let area =
+  document.getElementById("feedArea");
+
+  let q =
+  query(postsRef, orderBy("createdAt","desc"));
+
+  let snap = await getDocs(q);
+
+  if(snap.empty){
+    area.innerHTML =
+    `<div class="box empty">
+      No posts yet 🚀
+    </div>`;
+    return;
+  }
+
+  let html="";
+
+  snap.forEach(docu=>{
+
+    let post = docu.data();
+    let id = docu.id;
+
+    html += `
+      <div class="post">
+
+        <h4>${post.user}</h4>
+
+        <p>${post.content}</p>
+
+        <div class="actions">
+
+          <span onclick="likePost('${id}')">
+            ❤️ ${post.likes}
+          </span>
+
+          ${
+            post.uid===uid
+            ?
+            `<span onclick="deletePost('${id}')"
+              class="delete">
+              🗑 Delete
+            </span>`
+            :
+            ""
+          }
+
+        </div>
+
+      </div>
+    `;
+  });
+
+  area.innerHTML = html;
+}
+
+window.logout = function(){
+  localStorage.clear();
+};
+
+loadPosts();
+</script>
+</body>
+</html>
